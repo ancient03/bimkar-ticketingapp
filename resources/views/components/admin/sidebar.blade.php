@@ -2,7 +2,16 @@
     <label for="my-drawer-4" aria-label="close sidebar" class="drawer-overlay"></label>
     <div class="flex min-h-full flex-col items-start bg-base-200 w-64 is-drawer-close:w-14 is-drawer-open:w-80">
         <div class="w-full flex items-center justify-center p-4">
-            <img src="{{ asset('assets/images/logo_bengkod.svg') }}" alt="Logo">
+            <div class="navbar-start">
+            <a href="{{ route('home') }}" class="flex items-center gap-2 text-lg font-bold tracking-tight">
+                <span class="inline-flex items-center justify-center size-9 rounded-lg bg-primary text-primary-content">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 5v2m0 4v2m0 4v2M5 5h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7a2 2 0 0 1 2-2" />
+                    </svg>
+                </span>
+                <span>{{ config('app.name', 'Ticketing App') }}</span>
+            </a>
+            </div>
         </div>
 
         <!-- Sidebar content here -->

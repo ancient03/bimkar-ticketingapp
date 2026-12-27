@@ -1,55 +1,48 @@
-<section class="space-y-6">
+<section class="space-y-4">
     <header>
-        <h2 class="text-lg font-medium text-gray-900 dark:text-gray-100">
-            {{ __('Delete Account') }}
-        </h2>
-
-        <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-            {{ __('Once your account is deleted, all of its resources and data will be permanently deleted. Before deleting your account, please download any data or information that you wish to retain.') }}
+        <h3 class="text-lg font-bold text-error">Hapus Akun</h3>
+        <p class="mt-1 text-sm text-base-content/60">
+            Setelah akun dihapus, seluruh data dan riwayat Anda akan dihapus secara permanen.
         </p>
     </header>
 
-    <x-danger-button
-        x-data=""
-        x-on:click.prevent="$dispatch('open-modal', 'confirm-user-deletion')"
-    >{{ __('Delete Account') }}</x-danger-button>
+    <button type="button" class="btn btn-error btn-outline" onclick="delete_account_modal.showModal()">
+        Hapus Akun
+    </button>
 
-    <x-modal name="confirm-user-deletion" :show="$errors->userDeletion->isNotEmpty()" focusable>
-        <form method="post" action="{{ route('profile.destroy') }}" class="p-6">
+    <dialog id="delete_account_modal" class="modal" @if($errors->userDeletion->isNotEmpty()) open @endif>
+        <form method="post" action="{{ route('profile.destroy') }}" class="modal-box">
             @csrf
             @method('delete')
 
-            <h2 class="text-lg font-medium text-gray-900 dark:text-gray-100">
-                {{ __('Are you sure you want to delete your account?') }}
-            </h2>
-
-            <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-                {{ __('Once your account is deleted, all of its resources and data will be permanently deleted. Please enter your password to confirm you would like to permanently delete your account.') }}
+            <h3 class="text-lg font-bold">Apakah Anda yakin ingin menghapus akun?</h3>
+            <p class="py-3 text-sm text-base-content/70">
+                Setelah akun dihapus, semua data akan hilang secara permanen. Masukkan password Anda untuk mengonfirmasi penghapusan akun.
             </p>
 
-            <div class="mt-6">
-                <x-input-label for="password" value="{{ __('Password') }}" class="sr-only" />
-
-                <x-text-input
-                    id="password"
+            <div class="form-control">
+                <label for="delete_account_password" class="label">
+                    <span class="label-text font-semibold">Password</span>
+                </label>
+                <input
+                    id="delete_account_password"
                     name="password"
                     type="password"
-                    class="mt-1 block w-3/4"
-                    placeholder="{{ __('Password') }}"
+                    placeholder="Masukkan password Anda"
+                    class="input input-bordered w-full @if($errors->userDeletion->has('password')) input-error @endif"
                 />
-
-                <x-input-error :messages="$errors->userDeletion->get('password')" class="mt-2" />
+                @foreach ($errors->userDeletion->get('password') as $message)
+                    <p class="text-error text-xs mt-1">{{ $message }}</p>
+                @endforeach
             </div>
 
-            <div class="mt-6 flex justify-end">
-                <x-secondary-button x-on:click="$dispatch('close')">
-                    {{ __('Cancel') }}
-                </x-secondary-button>
-
-                <x-danger-button class="ms-3">
-                    {{ __('Delete Account') }}
-                </x-danger-button>
+            <div class="modal-action">
+                <button type="button" class="btn" onclick="delete_account_modal.close()">Batal</button>
+                <button type="submit" class="btn btn-error">Hapus Akun</button>
             </div>
         </form>
-    </x-modal>
+        <form method="dialog" class="modal-backdrop">
+            <button>close</button>
+        </form>
+    </dialog>
 </section>

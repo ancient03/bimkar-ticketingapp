@@ -1,39 +1,78 @@
 <x-guest-layout>
-    <form method="POST" action="{{ route('password.store') }}">
+    <x-slot name="title">Reset Password - {{ config('app.name', 'Ticketing App') }}</x-slot>
+
+    <div class="text-center mb-6">
+        <h1 class="text-2xl font-bold">Reset Password</h1>
+        <p class="text-sm text-base-content/60 mt-1">Buat password baru untuk akun Anda.</p>
+    </div>
+
+    <form method="POST" action="{{ route('password.store') }}" class="space-y-4">
         @csrf
 
         <!-- Password Reset Token -->
         <input type="hidden" name="token" value="{{ $request->route('token') }}">
 
         <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email', $request->email)" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+        <div class="form-control">
+            <label for="email" class="label">
+                <span class="label-text font-semibold">Email</span>
+            </label>
+            <input
+                id="email"
+                type="email"
+                name="email"
+                value="{{ old('email', $request->email) }}"
+                placeholder="nama@email.com"
+                class="input input-bordered w-full @error('email') input-error @enderror"
+                required
+                autofocus
+                autocomplete="username"
+            />
+            @error('email')
+                <p class="text-error text-xs mt-1">{{ $message }}</p>
+            @enderror
         </div>
 
         <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-            <x-text-input id="password" class="block mt-1 w-full" type="password" name="password" required autocomplete="new-password" />
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
+        <div class="form-control">
+            <label for="password" class="label">
+                <span class="label-text font-semibold">Password Baru</span>
+            </label>
+            <input
+                id="password"
+                type="password"
+                name="password"
+                placeholder="Minimal 8 karakter"
+                class="input input-bordered w-full @error('password') input-error @enderror"
+                required
+                autocomplete="new-password"
+            />
+            @error('password')
+                <p class="text-error text-xs mt-1">{{ $message }}</p>
+            @enderror
         </div>
 
         <!-- Confirm Password -->
-        <div class="mt-4">
-            <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
-
-            <x-text-input id="password_confirmation" class="block mt-1 w-full"
-                                type="password"
-                                name="password_confirmation" required autocomplete="new-password" />
-
-            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
+        <div class="form-control">
+            <label for="password_confirmation" class="label">
+                <span class="label-text font-semibold">Konfirmasi Password Baru</span>
+            </label>
+            <input
+                id="password_confirmation"
+                type="password"
+                name="password_confirmation"
+                placeholder="Ulangi password baru"
+                class="input input-bordered w-full @error('password_confirmation') input-error @enderror"
+                required
+                autocomplete="new-password"
+            />
+            @error('password_confirmation')
+                <p class="text-error text-xs mt-1">{{ $message }}</p>
+            @enderror
         </div>
 
-        <div class="flex items-center justify-end mt-4">
-            <x-primary-button>
-                {{ __('Reset Password') }}
-            </x-primary-button>
-        </div>
+        <button type="submit" class="btn btn-primary w-full">
+            Simpan Password Baru
+        </button>
     </form>
 </x-guest-layout>
